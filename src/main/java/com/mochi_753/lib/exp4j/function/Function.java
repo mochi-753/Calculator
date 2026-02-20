@@ -21,9 +21,8 @@ package com.mochi_753.lib.exp4j.function;
  */
 public abstract class Function {
 
-    private final String name;
-
     protected final int numArguments;
+    private final String name;
 
     /**
      * Create a new Function with a given name and number of arguments
@@ -52,32 +51,6 @@ public abstract class Function {
     public Function(String name) {
         this(name, 1);
     }
-
-    /**
-     * Get the name of the Function
-     *
-     * @return the name
-     */
-    public String getName() {
-        return name;
-    }
-
-    /**
-     * Get the number of arguments for this function
-     *
-     * @return the number of arguments
-     */
-    public int getNumArguments() {
-        return numArguments;
-    }
-
-    /**
-     * Method that does the actual calculation of the function value given the arguments
-     *
-     * @param args the set of arguments used for calculating the function
-     * @return the result of the function evaluation
-     */
-    public abstract double apply(double... args);
 
     /**
      * Get the set of characters which are allowed for use in Function names.
@@ -121,4 +94,30 @@ public abstract class Function {
         }
         return true;
     }
+
+    /**
+     * Get the name of the Function
+     *
+     * @return the name
+     */
+    public String getName() {
+        return name;
+    }
+
+    /**
+     * Get the number of arguments for this function
+     *
+     * @return the number of arguments
+     */
+    public int getNumArguments() {
+        return numArguments;
+    }
+
+    /**
+     * Method that does the actual calculation of the function value given the arguments
+     *
+     * @param args the set of arguments used for calculating the function
+     * @return the result of the function evaluation
+     */
+    public abstract double apply(double... args);
 }

@@ -32,15 +32,6 @@ public class Expression {
 
     private final Set<String> userFunctionNames;
 
-    private static Map<String, Double> createDefaultVariables() {
-        final Map<String, Double> vars = new HashMap<>(4);
-        vars.put("pi", Math.PI);
-        vars.put("π", Math.PI);
-        vars.put("φ", 1.61803398874d);
-        vars.put("e", Math.E);
-        return vars;
-    }
-
     /**
      * Creates a new expression that is a copy of the existing one.
      *
@@ -63,6 +54,15 @@ public class Expression {
         this.tokens = tokens;
         this.variables = createDefaultVariables();
         this.userFunctionNames = userFunctionNames;
+    }
+
+    private static Map<String, Double> createDefaultVariables() {
+        final Map<String, Double> vars = new HashMap<>(4);
+        vars.put("pi", Math.PI);
+        vars.put("π", Math.PI);
+        vars.put("φ", 1.61803398874d);
+        vars.put("e", Math.E);
+        return vars;
     }
 
     public Expression setVariable(final String name, final double value) {

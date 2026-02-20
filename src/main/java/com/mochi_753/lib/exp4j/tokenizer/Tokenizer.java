@@ -62,6 +62,22 @@ public class Tokenizer {
         this.implicitMultiplication = true;
     }
 
+    private static boolean isNumeric(char ch, boolean lastCharE) {
+        return Character.isDigit(ch) || ch == '.' || ch == 'e' || ch == 'E' ||
+                (lastCharE && (ch == '-' || ch == '+'));
+    }
+
+    public static boolean isAlphabetic(int codePoint) {
+        return Character.isLetter(codePoint);
+    }
+
+    public static boolean isVariableOrFunctionCharacter(int codePoint) {
+        return isAlphabetic(codePoint) ||
+                Character.isDigit(codePoint) ||
+                codePoint == '_' ||
+                codePoint == '.';
+    }
+
     public boolean hasNext() {
         return this.expression.length > pos;
     }
@@ -266,22 +282,6 @@ public class Tokenizer {
         }
         lastToken = new NumberToken(expression, offset, len);
         return lastToken;
-    }
-
-    private static boolean isNumeric(char ch, boolean lastCharE) {
-        return Character.isDigit(ch) || ch == '.' || ch == 'e' || ch == 'E' ||
-                (lastCharE && (ch == '-' || ch == '+'));
-    }
-
-    public static boolean isAlphabetic(int codePoint) {
-        return Character.isLetter(codePoint);
-    }
-
-    public static boolean isVariableOrFunctionCharacter(int codePoint) {
-        return isAlphabetic(codePoint) ||
-                Character.isDigit(codePoint) ||
-                codePoint == '_' ||
-                codePoint == '.';
     }
 
     private boolean isEndOfExpression(int offset) {
