@@ -15,7 +15,7 @@ repositories {
 }
 
 base {
-    archivesName = mod_id
+    archivesName = "Calculator"
 }
 
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
@@ -91,7 +91,7 @@ publishing {
 }
 
 tasks.withType(JavaCompile).configureEach {
-    options.encoding = 'UTF-8' // Use the UTF-8 charset for Java compilation
+    options.encoding = 'UTF-8'
 }
 
 idea {
